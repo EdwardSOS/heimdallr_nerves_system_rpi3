@@ -3,7 +3,7 @@
 [![CI](https://github.com/EdwardSOS/heimdallr_nerves_system_rpi3/actions/workflows/ci.yml/badge.svg)](https://github.com/EdwardSOS/heimdallr_nerves_system_rpi3/actions/workflows/ci.yml)
 [![REUSE status](https://api.reuse.software/badge/github.com/EdwardSOS/heimdallr_nerves_system_rpi3)](https://api.reuse.software/info/github.com/EdwardSOS/heimdallr_nerves_system_rpi3)
 
-This is a fork of [nerves_system_rpi3](https://github.com/nerves-project/nerves_system_rpi3) for the Heimdallr project. It adds socat so firmware can bridge network serial adapters (for example an SMLIGHT SLZB-06M Zigbee coordinator) to a local PTY. See [FOLLOWUP_NOTES.md](FOLLOWUP_NOTES.md) for how to use it from a firmware project.
+This is a fork of [nerves_system_rpi3](https://github.com/nerves-project/nerves_system_rpi3) for the Heimdallr project. It adds socat so firmware can bridge network serial adapters (for example an SMLIGHT SLZB-06M Zigbee coordinator) to a local PTY.
 
 ![Fritzing Raspberry Pi 3 image](assets/images/raspberry-pi-3-model-b.png)
 <br><sup>[Image credit](#fritzing)</sup>
@@ -28,7 +28,7 @@ This is a fork of [nerves_system_rpi3](https://github.com/nerves-project/nerves_
 
 ## Using
 
-No prebuilt artifacts are published. Add this repository as a git dependency of your firmware project and build the system once with `mix nerves.artifact.build`, as described in [FOLLOWUP_NOTES.md](FOLLOWUP_NOTES.md).
+No prebuilt artifacts are published. Add this repository as a git dependency of your firmware project and build the system once with `mix nerves.artifact.build heimdallr_nerves_system_rpi3`.
 
 ## Upgrading to 2.0
 
