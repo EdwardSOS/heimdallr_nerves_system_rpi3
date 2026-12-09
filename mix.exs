@@ -1,8 +1,8 @@
-defmodule NervesSystemRpi3.MixProject do
+defmodule HeimdallrNervesSystemRpi3.MixProject do
   use Mix.Project
 
-  @github_organization "nerves-project"
-  @app :nerves_system_rpi3
+  @github_organization "EdwardSOS"
+  @app :heimdallr_nerves_system_rpi3
   @source_url "https://github.com/#{@github_organization}/#{@app}"
   @version Path.join(__DIR__, "VERSION")
            |> File.read!()
@@ -43,7 +43,6 @@ defmodule NervesSystemRpi3.MixProject do
       artifact_sites: [
         {:github_releases, "#{@github_organization}/#{@app}"}
       ],
-      artifact_checksum: true,
       build_runner_opts: build_runner_opts(),
       platform: Nerves.System.BR,
       platform_config: [
@@ -76,7 +75,7 @@ defmodule NervesSystemRpi3.MixProject do
 
   defp description do
     """
-    Nerves System - Raspberry Pi 3B, 3B+, Zero 2W
+    Heimdallr Nerves System - Raspberry Pi 3B, 3B+, Zero 2W (fork of nerves_system_rpi3)
     """
   end
 
@@ -98,7 +97,7 @@ defmodule NervesSystemRpi3.MixProject do
       links: %{
         "GitHub" => @source_url,
         "REUSE Compliance" =>
-          "https://api.reuse.software/info/github.com/nerves-project/nerves_system_rpi3"
+          "https://api.reuse.software/info/github.com/#{@github_organization}/#{@app}"
       }
     ]
   end
