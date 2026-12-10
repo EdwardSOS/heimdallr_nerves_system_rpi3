@@ -12,6 +12,22 @@ follows:
    releases, and Linux kernel updates. They're also made to fix bugs and add
    features to the build infrastructure.
 
+## v2.2.6
+
+This is the first Heimdallr fork release of `nerves_system_rpi3`.
+
+* New features
+  * Add socat for bridging network serial adapters (for example SMLIGHT
+    SLZB-06M Zigbee coordinators on TCP port 6638) to a local PTY
+
+* Changes
+  * Rename the system to `heimdallr_nerves_system_rpi3` and look for
+    artifacts at `EdwardSOS/heimdallr_nerves_system_rpi3`
+  * Stop requiring a checksum manifest so locally built artifacts are
+    accepted
+  * CI builds on GitHub-hosted runners and no longer deploys or publishes
+    to Hex
+
 ## v2.2.5
 
 This is a Linux kernel security release. It fixes CVE-2026-98232.

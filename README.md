@@ -1,14 +1,9 @@
-# Raspberry Pi 3 Model B / B+
+# Heimdallr Nerves System: Raspberry Pi 3 Model B / B+
 
-[![Hex version](https://img.shields.io/hexpm/v/nerves_system_rpi3.svg "Hex version")](https://hex.pm/packages/nerves_system_rpi3)
-[![CI](https://github.com/nerves-project/nerves_system_rpi3/actions/workflows/ci.yml/badge.svg)](https://github.com/nerves-project/nerves_system_rpi3/actions/workflows/ci.yml)
-[![REUSE status](https://api.reuse.software/badge/github.com/nerves-project/nerves_system_rpi3)](https://api.reuse.software/info/github.com/nerves-project/nerves_system_rpi3)
+[![CI](https://github.com/EdwardSOS/heimdallr_nerves_system_rpi3/actions/workflows/ci.yml/badge.svg)](https://github.com/EdwardSOS/heimdallr_nerves_system_rpi3/actions/workflows/ci.yml)
+[![REUSE status](https://api.reuse.software/badge/github.com/EdwardSOS/heimdallr_nerves_system_rpi3)](https://api.reuse.software/info/github.com/EdwardSOS/heimdallr_nerves_system_rpi3)
 
-This is the base Nerves System configuration for the Raspberry Pi 3 Model B.
-
-*This is the `main` branch. If you are customizing a `v1.x` system, please see
-the `maint-v1.x` branch. See the "Upgrading to 2.0" section if you are upgrading
-your Nerves system dependency.*
+This is a fork of [nerves_system_rpi3](https://github.com/nerves-project/nerves_system_rpi3) for the Heimdallr project. It adds socat so firmware can bridge network serial adapters (for example an SMLIGHT SLZB-06M Zigbee coordinator) to a local PTY.
 
 ![Fritzing Raspberry Pi 3 image](assets/images/raspberry-pi-3-model-b.png)
 <br><sup>[Image credit](#fritzing)</sup>
@@ -33,14 +28,7 @@ your Nerves system dependency.*
 
 ## Using
 
-The most common way of using this Nerves System is create a project with `mix
-nerves.new` and to export `MIX_TARGET=rpi3`. See the [Getting started
-guide](https://nerves.hexdocs.pm/getting-started.html#creating-a-new-nerves-app)
-for more information.
-
-If you need custom modifications to this system for your device, clone this
-repository and update as described in [Making custom
-systems](https://nerves.hexdocs.pm/customizing-systems.html).
+No prebuilt artifacts are published. Add this repository as a git dependency of your firmware project and build the system once with `mix nerves.artifact.build heimdallr_nerves_system_rpi3`.
 
 ## Upgrading to 2.0
 
