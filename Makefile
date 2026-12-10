@@ -131,16 +131,21 @@ artifact: check-container deps fix-container-image
 
 # Check the newest built archive: socat enabled, system name, Erlang patched
 # in, and the socat binary present in the root filesystem.
+# Output is captured first and grep reads all of it (no `grep -q`): closing a
+# pipe early makes echo and tar print write errors where SIGPIPE is ignored,
+# as on GitHub Actions runners.
 verify-artifact:
 	@T=$$(ls -t $(ARTIFACT_DIR)/$(APP)-portable-$(VERSION)-*.tar.gz 2>/dev/null | head -1); \
 	if [ -z "$$T" ]; then echo "ERROR: no archive in $(ARTIFACT_DIR)"; exit 1; fi; \
 	N=$$(basename "$$T" .tar.gz); \
 	echo "Archive: $$T"; \
-	CONFIG=$$(tar -xzOf "$$T" "$$N/.config"); \
-	echo "$$CONFIG" | grep -q '^BR2_PACKAGE_SOCAT=y$$' || { echo "ERROR: socat is not enabled in .config"; exit 1; }; \
-	echo "$$CONFIG" | grep -q '^BR2_NERVES_SYSTEM_NAME="$(APP)"$$' || { echo "ERROR: wrong BR2_NERVES_SYSTEM_NAME"; exit 1; }; \
-	echo "$$CONFIG" | grep -q '^BR2_PACKAGE_ERLANG_29=y$$' || { echo "ERROR: Erlang 29 not selected; Nerves Buildroot patches were probably not applied (GNU tar missing?)"; exit 1; }; \
-	tar -xzOf "$$T" "$$N/images/rootfs.tar" | tar -tf - | grep -qE '(^|/)usr/bin/socat$$' || { echo "ERROR: usr/bin/socat is not in rootfs.tar"; exit 1; }; \
+	CONFIG=$$(tar -xzOf "$$T" "$$N/.config") || { echo "ERROR: cannot read .config from the archive"; exit 1; }; \
+	FILES=$$(tar -xzOf "$$T" "$$N/images/rootfs.tar" | tar -tf -) || { echo "ERROR: cannot list rootfs.tar"; exit 1; }; \
+	has() { printf '%s\n' "$$1" | grep -E "$$2" >/dev/null; }; \
+	has "$$CONFIG" '^BR2_PACKAGE_SOCAT=y$$' || { echo "ERROR: socat is not enabled in .config"; exit 1; }; \
+	has "$$CONFIG" '^BR2_NERVES_SYSTEM_NAME="$(APP)"$$' || { echo "ERROR: wrong BR2_NERVES_SYSTEM_NAME"; exit 1; }; \
+	has "$$CONFIG" '^BR2_PACKAGE_ERLANG_29=y$$' || { echo "ERROR: Erlang 29 not selected; Nerves Buildroot patches were probably not applied (GNU tar missing?)"; exit 1; }; \
+	has "$$FILES" '(^|/)usr/bin/socat$$' || { echo "ERROR: usr/bin/socat is not in rootfs.tar"; exit 1; }; \
 	echo "OK: socat enabled and present, system name and Erlang version correct."
 
 # Throw away the container work volume (the whole Buildroot build tree).
