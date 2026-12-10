@@ -43,3 +43,5 @@ jobs:
           otp-version: ${{ env.OTP_VERSION }}
           elixir-version: ${{ env.ELIXIR_VERSION }}
           nerves-bootstrap-version: ${{ env.NERVES_BOOTSTRAP_VERSION }}
+      - name: Verify socat is in the image
+        run: make verify-artifact ARTIFACT_DIR=deploy/system/artifacts
